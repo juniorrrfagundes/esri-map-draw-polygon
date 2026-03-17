@@ -4,6 +4,9 @@ export default class GetPolygonGeoJSON {
     }
 
     async execute() {
-        return await this.mapService.getPolygonGeoJSON();
+        const geojson = await this.mapService.getPolygonGeoJSON();
+        await this.mapService.deleteAllPolygons();
+        await this.mapService.addGeoJSONToMap(geojson);
+        return geojson;
     }
 }

@@ -12,5 +12,6 @@ export default class MapController {
     async getPolygonGeoJSON() {
         const getPolygonGeoJSON = await this.getPolygonGeoJSOUseCase.execute();
         console.log(getPolygonGeoJSON);
+        return getPolygonGeoJSON;
     }
 }

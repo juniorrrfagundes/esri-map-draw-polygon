@@ -204,6 +204,80 @@ export default class EsriMapAdapter extends MapPort {
     }
 
     getPolygonGeoJSON() {
-        return this.graphicsLayer;
+        if (!this.graphicsLayer) return null;
+
+        return new Promise((resolve) => {
+            require(['esri/geometry/projection', 'esri/geometry/Polygon'], (
+                projection,
+                Polygon
+            ) => {
+                projection.load().then(() => {
+                    const polygons = [];
+                    this.graphicsLayer.graphics.forEach((graphic) => {
+                        let geometry = graphic.geometry;
+
+                        if (!geometry) return null;
+                        geometry = projection.project(geometry, { wkid: 4326 });
+                        polygons.push(geometry.rings);
+                    });
+
+                    const geojson = {
+                        type: 'Feature',
+                        geometry: {
+                            type: 'MultiPolygon',
+                            coordinates: polygons,
+                        },
+                        spatialReference: {
+                            wkid: 4326,
+                        },
+                        properties: {},
+                    };
+
+                    resolve(geojson);
+                });
+            });
+        });
+    }
+
+    addGeoJSONToMap(geojson) {
+        if (!this.view || !this.graphicsLayer) return;
+
+        return new Promise((resolve) => {
+            require([
+                'esri/Graphic',
+                'esri/geometry/Polygon',
+                'esri/geometry/projection',
+            ], (Graphic, Polygon, projection) => {
+                if (!geojson || geojson.type !== 'Feature') return;
+
+                projection.load().then(() => {
+                    const geometry = geojson.geometry;
+                    if (geometry.type !== 'MultiPolygon') return;
+                    geometry.coordinates.forEach((polygonsCoords) => {
+                        let polygon = new Polygon({
+                            rings: polygonsCoords,
+                            spatialReference: { wkid: 4326 },
+                        });
+
+                        polygon = projection.project(
+                            polygon,
+                            this.view.spatialReference
+                        );
+                        const graphic = new Graphic({
+                            geometry: polygon,
+                            symbol: {
+                                type: 'simple-fill',
+                                color: [169, 92, 104],
+                                outline: { color: [169, 92, 104], width: 3 },
+                            },
+                        });
+                        this.graphicsLayer.add(graphic);
+                    });
+
+                    this.view.goTo(this.graphicsLayer.graphics);
+                    resolve();
+                });
+            });
+        });
     }
 }

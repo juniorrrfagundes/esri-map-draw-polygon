@@ -22,4 +22,8 @@ export default class MapPort {
     async getPolygonGeoJSON() {
         throw new Error('Method not implemented');
     }
+
+    async addGeoJSONToMap(geojson) {
+        throw new Error('Method not implemented');
+    }
 }

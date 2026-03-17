@@ -4,6 +4,8 @@ export default class DeleteAllPolygons {
     }
 
     async execute() {
+        if (!confirm('Deseja excluir todos os polígonos?')) return;
+
         return await this.mapService.deleteAllPolygons();
     }
 }

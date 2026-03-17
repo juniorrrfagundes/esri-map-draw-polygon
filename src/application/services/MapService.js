@@ -29,6 +29,10 @@ export default class MapService {
         return await this.mapPort.getPolygonGeoJSON();
     }
 
+    async addGeoJSONToMap(geojson) {
+        return await this.mapPort.addGeoJSONToMap(geojson);
+    }
+
     getView() {
         return this.view;
     }
