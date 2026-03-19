@@ -8,6 +8,7 @@ import DeletePolygon from './application/usecases/DeletePolygon.js';
 import EditPolygon from './application/usecases/EditPolygon.js';
 import DeleteAllPolygons from './application/usecases/DeleteAllPolygons.js';
 import GetPolygonGeoJSON from './application/usecases/GetPolygonGeoJSON.js';
+import ModalService from './application/services/ModalServices.js';
 
 export async function IniciarModuloMapa(containerId) {
     const mapAdapter = new EsriMapAdapter();
@@ -16,7 +17,8 @@ export async function IniciarModuloMapa(containerId) {
     const drawPolygon = new DrawPolygon(mapService);
     const editPolygon = new EditPolygon(mapService);
     const deletePolygon = new DeletePolygon(mapService);
-    const deleteAllPolygons = new DeleteAllPolygons(mapService);
+    const modalService = new ModalService();
+    const deleteAllPolygons = new DeleteAllPolygons(mapService, modalService);
     const getPolygonGeoJSON = new GetPolygonGeoJSON(mapService);
 
     const initializeMap = new InitializeMap(mapService);

@@ -9,3 +9,146 @@ body {
     width: 100%;
     margin: 0;
 }
+
+.map-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    z-index: 999;
+
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 12px;
+
+    backdrop-filter: blur(8px);
+}
+
+/* estilo base */
+.map-controls button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    transition: all 0.2s ease;
+}
+
+/* cores */
+#draw {
+    background: #4caf50;
+    color: white;
+}
+#edit {
+    background: #2196f3;
+    color: white;
+}
+#delete {
+    background: #ff9800;
+    color: white;
+}
+#deleteAll {
+    background: #f44336;
+    color: white;
+}
+#export {
+    background: #6a1b9a;
+    color: white;
+}
+
+/* hover */
+.map-controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* clique */
+.map-controls button:active {
+    transform: scale(0.96);
+}
+
+/* overlay */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+}
+
+/* esconder */
+.hidden {
+    display: none;
+}
+
+/* caixa */
+.modal-content {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+
+    width: 300px;
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+    animation: fadeIn 0.2s ease;
+}
+
+/* animação */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* botões */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    margin: 5px;
+    padding: 10px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* estilos */
+#cancelBtn {
+    background: #ccc;
+}
+
+#confirmBtn {
+    background: #f44336;
+    color: white;
+}

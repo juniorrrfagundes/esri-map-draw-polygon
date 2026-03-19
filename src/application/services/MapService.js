@@ -25,8 +25,8 @@ export default class MapService {
         return await this.mapPort.deleteAllPolygons();
     }
 
-    async getPolygonGeoJSON() {
-        return await this.mapPort.getPolygonGeoJSON();
+    async getPolygonGeoJSON(wkid) {
+        return await this.mapPort.getPolygonGeoJSON(wkid);
     }
 
     async addGeoJSONToMap(geojson) {

@@ -19,7 +19,7 @@ export default class MapPort {
         throw new Error('Method not implemented');
     }
 
-    async getPolygonGeoJSON() {
+    async getPolygonGeoJSON(wkid) {
         throw new Error('Method not implemented');
     }
 

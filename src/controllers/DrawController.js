@@ -19,8 +19,6 @@ export default class DrawController {
     }
 
     deleteAll() {
-        this.deleteAllPolygons.execute({
-            confirm: (msg) => confirm(msg),
-        });
+        this.deleteAllPolygons.execute();
     }
 }

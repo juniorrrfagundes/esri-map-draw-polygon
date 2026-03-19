@@ -15,11 +15,25 @@
 
     <body>
         <div id="map">
-            <button id="draw">Draw Polygon</button>
-            <button id="edit">Edit</button>
-            <button id="delete">Delete</button>
-            <button id="deleteAll">Delete All</button>
-            <button id="export">Export GeoJSON</button>
+            <div class="map-controls">
+                <button id="draw">Desenhar</button>
+                <button id="edit">Editar</button>
+                <button id="delete">Deletar</button>
+                <button id="deleteAll">Deletar Todos</button>
+                <button id="export">Finalizar</button>
+            </div>
+        </div>
+
+        <div id="confirmModal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Confirmar ação</h3>
+                <p id="modalMessage">Deseja excluir todos os polígonos?</p>
+
+                <div class="modal-actions">
+                    <button id="cancelBtn">Cancelar</button>
+                    <button id="confirmBtn">Excluir</button>
+                </div>
+            </div>
         </div>
 
         <script type="module">
